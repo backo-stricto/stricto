@@ -53,8 +53,8 @@ class Dict(GenericType):
         """
         if key in Dict.__dict__:
             raise SSyntaxError('Key "{0}" is forbidden (already used as method)', key)
-        if key in self.__dict__:
-            raise SSyntaxError('Key "{0}" is forbidden (already used)', key)
+        #if key in self.__dict__:
+        #    raise SSyntaxError('Key "{0}" is forbidden (already used)', key)
 
         mm = copy.copy(model)
         mm._parent = self
