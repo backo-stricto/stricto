@@ -51,6 +51,11 @@ class Dict(GenericType):
         """
         add new element to the model
         """
+        if key in Dict.__dict__:
+            raise SSyntaxError('Key "{0}" is forbidden (already used as method)', key)
+        if key in self.__dict__:
+            raise SSyntaxError('Key "{0}" is forbidden (already used)', key)
+
         mm = copy.copy(model)
         mm._parent = self
         mm._attribute_name = key

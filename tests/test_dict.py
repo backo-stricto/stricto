@@ -270,6 +270,14 @@ class TestDict(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         a = Dict({"b": Int(), "c": Int()})
         a.set({"b": 1, "c": 2})
+
+        with self.assertRaises(SSyntaxError) as e:
+            a.add_model("add_model", String())
+        self.assertEqual(
+            e.exception.to_string(),
+            'Key "add_model" is forbidden (already used as method)',
+        )
+
         a.add_model("d", String())
         a.d = "oh yeah"
         self.assertEqual(a.d, "oh yeah")
