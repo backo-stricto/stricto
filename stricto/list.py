@@ -449,21 +449,21 @@ class List(
 
         if self._min is not None:
             # print(f'List check {self.get_value()} value={value} ')
-            if len(value) < self._min:
+            if value is None or len(value) < self._min:
                 raise SConstraintError(
                     '{0}: Must be above Minimal (value="{value}")',
                     self.path_name(),
                     value=value,
                 )
         if self._max is not None:
-            if len(value) > self._max:
+            if value is None or len(value) > self._max:
                 raise SConstraintError(
                     '{0}: Must be below Maximal (value="{value}")',
                     self.path_name(),
                     value=value,
                 )
 
-        if self._uniq is True:
+        if self._uniq is True and isinstance(value, list):
             for x in value:
                 if value.count(x) > 1:
                     raise SConstraintError(
@@ -471,5 +471,3 @@ class List(
                         self.path_name(),
                         value=value,
                     )
-
-        return True

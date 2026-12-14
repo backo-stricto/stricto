@@ -103,6 +103,7 @@ class SelectorItem:
             return str(self.slice)
         return self.key
 
+
 class Selector:
     """Selector
     (implementation of a description of the rfc 9535

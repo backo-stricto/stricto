@@ -65,7 +65,7 @@ class String(GenericType):
         # Match regex
         for regexp in self._regexps:
             reg = self._get_args_or_execute_them(regexp, value)
-            if not re.match(reg, value):
+            if value is None or not re.match(reg, value):
                 raise SConstraintError(
                     '{0}: Dont match regexp (value="{value}")',
                     self.path_name(),

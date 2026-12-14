@@ -78,6 +78,9 @@ class TestString(unittest.TestCase):  # pylint: disable=too-many-public-methods
         self.assertEqual(e.exception.to_string(), "$: Not in union list")
         a.set("F")
         self.assertEqual(a, "F")
+        with self.assertRaises(SConstraintError) as e:
+            a.set(None)
+        self.assertEqual(e.exception.to_string(), "$: Not in union list")
 
     def test_union_error(self):
         """
@@ -119,6 +122,9 @@ class TestString(unittest.TestCase):  # pylint: disable=too-many-public-methods
         with self.assertRaises(SConstraintError) as e:
             a.set("Foo")
         self.assertEqual(e.exception.to_string(), '$: Dont match regexp (value="Foo")')
+        with self.assertRaises(SConstraintError) as e:
+            a.set(None)
+        self.assertEqual(e.exception.to_string(), '$: Dont match regexp (value="None")')
         a.set("AZERTY")
 
         # list of regexp

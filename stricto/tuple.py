@@ -266,7 +266,3 @@ class Tuple(ListAndTuple):
             self.path_name(),
             value=value,
         )
-
-    def check_constraints(self, value):
-        GenericType.check_constraints(self, value)
-        return True

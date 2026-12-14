@@ -64,12 +64,18 @@ class Int(GenericType):
 
         GenericType.check_constraints(self, value)
 
-        if self._min is not None and value < self._min:
-            raise SConstraintError(
-                '{0}: Must be above Minimal ("{value}")', self.path_name(), value=value
-            )
-        if self._max is not None and value > self._max:
-            raise SConstraintError(
-                '{0}: Must be below Maximal ("{value}")', self.path_name(), value=value
-            )
+        if self._min is not None:
+            if value is None or value < self._min:
+                raise SConstraintError(
+                    '{0}: Must be above Minimal ("{value}")',
+                    self.path_name(),
+                    value=value,
+                )
+        if self._max is not None:
+            if value is None or value > self._max:
+                raise SConstraintError(
+                    '{0}: Must be below Maximal ("{value}")',
+                    self.path_name(),
+                    value=value,
+                )
         return True

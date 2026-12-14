@@ -64,6 +64,15 @@ class TestInt(unittest.TestCase):  # pylint: disable=too-many-public-methods
             a.set(9)
         self.assertEqual(e.exception.to_string(), '$: Must be above Minimal ("9")')
 
+    def test_min_none(self):
+        """
+        Test min none
+        """
+        a = Int(min=10)
+        with self.assertRaises(SConstraintError) as e:
+            a.set(None)
+        self.assertEqual(e.exception.to_string(), '$: Must be above Minimal ("None")')
+
     def test_max(self):
         """
         Test max

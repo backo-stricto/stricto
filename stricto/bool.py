@@ -31,15 +31,3 @@ class Bool(GenericType):
         if isinstance(value, (bool, Bool)):
             return True
         raise STypeError('{0}: Not a bool "{value}"', self.path_name(), value=value)
-
-    def check_constraints(self, value: Any) -> None:
-        """Check constraint
-
-        :param value: _description_
-        :type value: Any
-        :return: _description_
-        :rtype: _type_
-        :meta private:
-        """
-
-        GenericType.check_constraints(self, value)

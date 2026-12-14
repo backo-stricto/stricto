@@ -78,7 +78,7 @@ class GenericType:  # pylint: disable=too-many-instance-attributes, too-many-pub
     def __init__(self, **kwargs):
         """
 
-        :param kwargs: arguments as kwargs for the string format
+        :param kwargs: arguments as kwargs for all
         :type kwargs: object
 
         :keyword constraint: a function to check if the value is admissible
