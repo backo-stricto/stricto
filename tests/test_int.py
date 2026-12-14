@@ -59,7 +59,11 @@ class TestInt(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test min
         """
-        a = Int(min=10)
+        with self.assertWarnsRegex(
+            SyntaxWarning,
+            "Min or max without a default or a require is not a good idea",
+        ):
+            a = Int(min=10)
         with self.assertRaises(SConstraintError) as e:
             a.set(9)
         self.assertEqual(e.exception.to_string(), '$: Must be above Minimal ("9")')
@@ -68,7 +72,8 @@ class TestInt(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test min none
         """
-        a = Int(min=10)
+        with self.assertWarns(SyntaxWarning):
+            a = Int(min=10)
         with self.assertRaises(SConstraintError) as e:
             a.set(None)
         self.assertEqual(e.exception.to_string(), '$: Must be above Minimal ("None")')
@@ -77,7 +82,8 @@ class TestInt(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test max
         """
-        a = Int(max=10)
+        with self.assertWarns(SyntaxWarning):
+            a = Int(max=10)
         with self.assertRaises(SConstraintError) as e:
             a.set(11)
         self.assertEqual(e.exception.to_string(), '$: Must be below Maximal ("11")')
@@ -86,7 +92,8 @@ class TestInt(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test ref and copy()
         """
-        a = Int(max=10)
+        with self.assertWarns(SyntaxWarning):
+            a = Int(max=10)
         a.set(9)
         b = a.copy()
         self.assertEqual(b, 9)
@@ -98,7 +105,8 @@ class TestInt(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         test comparison operators
         """
-        a = Int(max=10)
+        with self.assertWarns(SyntaxWarning):
+            a = Int(max=10)
         a.set(9)
         b = Int()
         b.set(9)

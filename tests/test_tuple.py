@@ -111,7 +111,8 @@ class TestTuple(unittest.TestCase):
         self.assertEqual(a, None)
 
         # Ok
-        a = Tuple((Int(), Int(max=10)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Int(), Int(max=10)))
         b.set([5, 6])
         a.set(b)
         self.assertEqual(a, (5, 6))
@@ -183,7 +184,8 @@ class TestTuple(unittest.TestCase):
         """
         Test error type
         """
-        a = Tuple((Bool(), Int(max=30)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Bool(), Int(max=30)))
         a.set((True, 22))
         with self.assertRaises(TypeError) as e:
             a[1] = 23
@@ -195,7 +197,8 @@ class TestTuple(unittest.TestCase):
         """
         Test error type
         """
-        a = Tuple((Bool(), Int(max=30)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Bool(), Int(max=30)))
         a.set((True, 22))
         with self.assertRaises(IndexError) as e:
             print(a[2])
@@ -205,7 +208,8 @@ class TestTuple(unittest.TestCase):
         """
         Test error type
         """
-        a = Tuple((Bool(), Int(max=30)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Bool(), Int(max=30)))
         a.set((True, 22))
         with self.assertRaises(STypeError) as e:
             a.set((True, "hey joe"))
@@ -223,7 +227,8 @@ class TestTuple(unittest.TestCase):
         """
         Test copy and ref
         """
-        a = Tuple((Bool(), Int(max=30)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Bool(), Int(max=30)))
         with self.assertRaises(SConstraintError) as e:
             a.set((True, 32))
         self.assertEqual(e.exception.to_string(), '$[1]: Must be below Maximal ("32")')
@@ -263,7 +268,8 @@ class TestTuple(unittest.TestCase):
         """
         Test copy and ref
         """
-        a = Tuple((Bool(), Int(max=30)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Bool(), Int(max=30)))
         a.set((True, 22))
         b = a.copy()
         self.assertEqual(a, b)
@@ -281,13 +287,15 @@ class TestTuple(unittest.TestCase):
         """
         Test tuple to json
         """
-        d = Dict({"a": Tuple((Bool(), Int(max=30)))})
+        with self.assertWarns(SyntaxWarning):
+            d = Dict({"a": Tuple((Bool(), Int(max=30)))})
         d.a = (True, 22)
 
         self.assertEqual(d.get_value(), {"a": (True, 22)})
         sa = json.dumps(d.get_value())
         self.assertEqual(sa, '{"a": [true, 22]}')
-        e = Dict({"a": Tuple((Bool(), Int(max=30)))})
+        with self.assertWarns(SyntaxWarning):
+            e = Dict({"a": Tuple((Bool(), Int(max=30)))})
         e.set(json.loads(sa))
         self.assertEqual(d, e)
 
@@ -295,7 +303,8 @@ class TestTuple(unittest.TestCase):
         """
         Test pathname
         """
-        a = Tuple((Bool(), Int(max=30)))
+        with self.assertWarns(SyntaxWarning):
+            a = Tuple((Bool(), Int(max=30)))
         a.set((True, 22))
 
         self.assertEqual(a[0], True)

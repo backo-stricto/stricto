@@ -75,7 +75,8 @@ class TestDate(unittest.TestCase):  # pylint: disable=too-many-public-methods
         Test min
         """
         five_min_ago = datetime.now() - timedelta(minutes=5)
-        a = Datetime(min=five_min_ago)
+        with self.assertWarns(SyntaxWarning):
+            a = Datetime(min=five_min_ago)
         with self.assertRaises(SConstraintError) as e:
             a.set(datetime.now() - timedelta(minutes=6))
         self.assertEqual(
@@ -86,7 +87,8 @@ class TestDate(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test max
         """
-        a = Datetime(max=datetime.now())
+        with self.assertWarns(SyntaxWarning):
+            a = Datetime(max=datetime.now())
         with self.assertRaises(SConstraintError) as e:
             a.set(datetime.now() + timedelta(minutes=6))
         self.assertEqual(
@@ -97,7 +99,8 @@ class TestDate(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test ref and copy()
         """
-        a = Datetime(max=datetime.now() + timedelta(minutes=1))
+        with self.assertWarns(SyntaxWarning):
+            a = Datetime(max=datetime.now() + timedelta(minutes=1))
         a.set_now()
         b = a.copy()
         self.assertEqual(b, a)
@@ -128,7 +131,8 @@ class TestDate(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test __add__
         """
-        a = Datetime(max=datetime.now() + timedelta(minutes=1))
+        with self.assertWarns(SyntaxWarning):
+            a = Datetime(max=datetime.now() + timedelta(minutes=1))
         a.set_now()
         b = Datetime()
         b.set_now()

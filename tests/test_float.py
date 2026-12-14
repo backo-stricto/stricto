@@ -56,7 +56,8 @@ class TestFloat(unittest.TestCase):
         """
         Test min
         """
-        a = Float(min=10.0)
+        with self.assertWarns(SyntaxWarning):
+            a = Float(min=10.0)
         with self.assertRaises(SConstraintError) as e:
             a.set(9.9)
         self.assertEqual(
@@ -67,7 +68,8 @@ class TestFloat(unittest.TestCase):
         """
         Test max
         """
-        a = Float(max=10.0)
+        with self.assertWarns(SyntaxWarning):
+            a = Float(max=10.0)
         with self.assertRaises(SConstraintError) as e:
             a.set(10.00001)
         self.assertEqual(
@@ -92,7 +94,8 @@ class TestFloat(unittest.TestCase):
         """
         Test ref and copy()
         """
-        a = Float(max=10.0)
+        with self.assertWarns(SyntaxWarning):
+            a = Float(max=10.0)
         a.set(9.0)
         b = a.copy()
         self.assertEqual(b, 9.0)
@@ -106,7 +109,8 @@ class TestFloat(unittest.TestCase):
         """
         test comparison operators
         """
-        a = Float(max=10.0)
+        with self.assertWarns(SyntaxWarning):
+            a = Float(max=10.0)
         a.set(9.0)
         b = Float()
         b.set(9.0)
@@ -119,7 +123,8 @@ class TestFloat(unittest.TestCase):
         """
         Test __add__
         """
-        a = Float(max=10.0)
+        with self.assertWarns(SyntaxWarning):
+            a = Float(max=10.0)
         a.set(9.0)
         b = Float()
         b.set(9.0)

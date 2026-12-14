@@ -436,7 +436,8 @@ class TestList(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         Test uniq()
         """
-        a = List(String(), uniq=True)
+        with self.assertWarns(SyntaxWarning):
+            a = List(String(), uniq=True)
         a.set(["Ford", "BMW", "Volvo"])
         with self.assertRaises(SConstraintError) as e:
             a[1] = "Ford"

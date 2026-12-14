@@ -86,7 +86,8 @@ class TestIn(unittest.TestCase):
         """
         check minimal
         """
-        a = In([Int(min=10), String()], default="yoyo")
+        with self.assertWarns(SyntaxWarning):
+            a = In([Int(min=10), String()], default="yoyo")
         with self.assertRaises(SConstraintError) as e:
             a.set(1)
         self.assertEqual(e.exception.to_string(), '$: Must be above Minimal ("1")')

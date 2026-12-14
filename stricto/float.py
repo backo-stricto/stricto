@@ -1,5 +1,6 @@
 """Module providing the Float() Class"""
 
+import warnings
 from typing import Any
 from .generic import GenericType
 from .error import STypeError, SConstraintError
@@ -35,6 +36,14 @@ class Float(GenericType):
 
         self._min = options.get("min")
         self._max = options.get("max")
+
+        # display some warning
+        if self._min or self._max:
+            if self._not_none is False and self._default is None:
+                warnings.warn(
+                    "Min or max without a default or a require is not a good idea.",
+                    SyntaxWarning,
+                )
 
     def get_schema(self):
         """Return meta information for a float

@@ -958,7 +958,8 @@ class TestDict(unittest.TestCase):  # pylint: disable=too-many-public-methods
                 return True
             return False
 
-        d = Dict({"a": Int(max=99), "b": Int(max=99)}, constraint=must_a_be_above_b)
+        with self.assertWarns(SyntaxWarning):
+            d = Dict({"a": Int(max=99), "b": Int(max=99)}, constraint=must_a_be_above_b)
         with self.assertRaises(SConstraintError) as e:
             d.set({"a": 4, "b": 5})
         self.assertEqual(
@@ -989,7 +990,8 @@ class TestDict(unittest.TestCase):  # pylint: disable=too-many-public-methods
                 return True
             return False
 
-        d = Dict({"a": Int(max=99), "b": Int(max=99, constraint=must_be_above_a)})
+        with self.assertWarns(SyntaxWarning):
+            d = Dict({"a": Int(max=99), "b": Int(max=99, constraint=must_be_above_a)})
 
         with self.assertRaises(SConstraintError) as e:
             d.set({"a": 20, "b": 10})

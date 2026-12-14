@@ -1,6 +1,7 @@
 """Module providing the String() Class"""
 
 import re
+import warnings
 from typing import Callable
 from .generic import GenericType
 from .error import STypeError, SConstraintError
@@ -34,6 +35,14 @@ class String(GenericType):
         )
 
         GenericType.__init__(self, **kwargs)
+
+        # display some warning
+        if self._regexps:
+            if self._not_none is False and self._default is None:
+                warnings.warn(
+                    "regexp without a default or a require is not a good idea.",
+                    SyntaxWarning,
+                )
 
     def get_schema(self):
         """Return meta information for a float

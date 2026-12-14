@@ -5,6 +5,7 @@ Module providing the Generic() Class
 This class must not be used directly
 """
 
+import warnings
 import copy
 import re
 
@@ -153,6 +154,14 @@ class GenericType:  # pylint: disable=too-many-instance-attributes, too-many-pub
                     "{0}: Constraint not callable",
                     self.path_name(),
                     constraint=constraint,
+                )
+
+        # display some warning
+        if self._union:
+            if self._not_none is False and self._default is None:
+                warnings.warn(
+                    "Union without a default or a require is not a good idea.",
+                    SyntaxWarning,
                 )
 
         # for events

@@ -72,7 +72,8 @@ class TestString(unittest.TestCase):  # pylint: disable=too-many-public-methods
         """
         union
         """
-        a = String(union=["M", "F"])
+        with self.assertWarns(SyntaxWarning):
+            a = String(union=["M", "F"])
         with self.assertRaises(SConstraintError) as e:
             a.set("foo")
         self.assertEqual(e.exception.to_string(), "$: Not in union list")
@@ -118,7 +119,8 @@ class TestString(unittest.TestCase):  # pylint: disable=too-many-public-methods
         test regexps
         """
         # unique regexp
-        a = String(regexp="^A")
+        with self.assertWarns(SyntaxWarning):
+            a = String(regexp="^A")
         with self.assertRaises(SConstraintError) as e:
             a.set("Foo")
         self.assertEqual(e.exception.to_string(), '$: Dont match regexp (value="Foo")')
@@ -128,14 +130,16 @@ class TestString(unittest.TestCase):  # pylint: disable=too-many-public-methods
         a.set("AZERTY")
 
         # list of regexp
-        a = String(regexp=["^A", r".*Z$"])
+        with self.assertWarns(SyntaxWarning):
+            a = String(regexp=["^A", r".*Z$"])
         with self.assertRaises(SConstraintError) as e:
             a.set("Foo")
         self.assertEqual(e.exception.to_string(), '$: Dont match regexp (value="Foo")')
         a.set("AtoZ")
 
         # function return a regexp
-        a = String(regexp=lambda value, root: r".*Z$")
+        with self.assertWarns(SyntaxWarning):
+            a = String(regexp=lambda value, root: r".*Z$")
         with self.assertRaises(SConstraintError) as e:
             a.set("Foo")
         self.assertEqual(e.exception.to_string(), '$: Dont match regexp (value="Foo")')

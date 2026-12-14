@@ -1,5 +1,6 @@
 """Module providing the List() Class"""
 
+import warnings
 from typing import Any, Self
 from .generic import GenericType
 from .list_and_tuple import ListAndTuple
@@ -37,6 +38,14 @@ class List(
 
         ListAndTuple.__init__(self, **kwargs)
         self._json_path_separator = ""
+
+        # display some warning
+        if self._min or self._max or self._uniq:
+            if self._not_none is False and self._default is None:
+                warnings.warn(
+                    "Min or max on uniq without a default or a require is not a good idea.",
+                    SyntaxWarning,
+                )
 
     def get_schema(self):
         """Return meta information for a float

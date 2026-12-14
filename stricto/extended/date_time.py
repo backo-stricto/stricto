@@ -3,6 +3,7 @@
 Module for datetime
 """
 
+import warnings
 from datetime import datetime
 from stricto.extend import Extend
 from stricto import STypeError, SConstraintError
@@ -47,6 +48,14 @@ class Datetime(Extend):
         self._max = options.get("max")
 
         super().__init__(datetime, **kwargs)
+
+        # display some warning
+        if self._min or self._max:
+            if self._not_none is False and self._default is None:
+                warnings.warn(
+                    "Min or max without a default or a require is not a good idea.",
+                    SyntaxWarning,
+                )
 
     def __json_encode__(self):
         """
